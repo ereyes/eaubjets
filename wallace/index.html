@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e9f2f8">
+  <title>Fontaine Wallace · Eaubjets parisiens insolites</title>
+  <meta name="description" content="Explore a Parisian Wallace fountain in 3D, try new colors and settings, brew a moka and download an OBJ for 3D printing.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1C12 8 5 15 5 20a11 11 0 0 0 22 0C27 15 20 8 16 1Z' fill='%232671b6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="moka.js" defer></script>
+  <script src="viewer.js" defer></script>
+</head>
+<body>
+<main id="stage" data-scene="seine" aria-labelledby="name">
+  <div class="city" aria-hidden="true"><div class="landscape day"></div><div class="landscape night"></div><div class="landscape garden"></div></div>
+  <img class="poster" id="poster" alt="" src="assets/preview.webp">
+  <canvas tabindex="0" id="view" aria-label="Interactive 3D Wallace fountain" aria-describedby="instructions"></canvas>
+  <div class="signature" lang="fr">
+    <svg viewBox="0 0 354 151" role="img" aria-label="Eaubjets parisiens insolites">
+      <g class="pen" aria-hidden="true">
+        <path id="scroll" d="M66 54C50 67 23 62 25 46C27 34 44 31 48 40C52 49 37 53 37 44C37 40 42 39 42 41M64 51C50 60 41 56 26 52C13 48 6 54 7 61C8 67 17 67 17 62C17 58 13 59 13 60M24 64C38 74 53 70 61 63"/>
+        <use href="#scroll" transform="translate(354 0) scale(-1 1)"/>
+        <path d="M93 134C118 134 132 131 149 134C161 136 169 143 179 143C191 143 198 127 182 131C173 134 170 142 160 142C149 142 149 131 158 131C166 131 185 147 200 138C212 132 231 132 262 134"/>
+      </g>
+      <text x="171" y="61" font-size="84"><tspan class="eau">Eau</tspan>bjets</text>
+      <text x="184" y="120" font-size="51">parisiens insolites</text>
+    </svg>
+  </div>
+  <header>
+    <div class="title">
+      <h1 id="name">Fontaine Wallace</h1>
+      <p class="place"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Paris, France</p>
+    </div>
+    <div class="actions">
+      <button id="download" class="glass round" aria-label="Preview printable OBJ" title="Preview printable OBJ" aria-controls="printPreview" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 19 6v8l-7 3.5L5 14V6L12 2.5ZM5 6l7 3.5L19 6m-7 3.5v8M2.5 16v3.25A1.75 1.75 0 0 0 4.25 21h15.5a1.75 1.75 0 0 0 1.75-1.75V16"/></svg>
+        <span><span class="verb">Download </span>OBJ</span>
+      </button>
+      <button id="info" class="glass round" aria-label="About and controls" aria-controls="details" aria-expanded="false" title="About and controls">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M10.8 11.2H12v5.35m-1.6 0h3.25"/><circle cx="11.9" cy="7.75" r="1.15" class="dot"/></svg>
+      </button>
+      <button id="fullscreen" class="glass round" aria-label="Enter fullscreen" title="Enter fullscreen">
+        <svg viewBox="0 0 24 24"><path class="enter" d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/><path class="exit" d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></svg>
+      </button>
+    </div>
+  </header>
+  <aside class="glass pop" hidden id="printPreview" aria-labelledby="printHeading" aria-describedby="printDescription printAdvice">
+    <button class="round dismiss" aria-label="Close print preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    <h2 id="printHeading">Printable fountain</h2>
+    <div class="printModel">
+      <div class="miniature"><img src="assets/print.png" alt="Unpainted Wallace fountain with its lid closed on a circular base"></div>
+      <div>
+        <p class="dimensions"><span>160 mm tall</span><br><span>96 mm base diameter</span></p>
+        <p id="printDescription">One uncolored piece with the lid fixed shut. Water and coffee effects stay in the viewer.</p>
+      </div>
+    </div>
+    <p id="printAdvice">Import in millimetres. The canopy may need supports.</p>
+    <a id="saveObj" href="assets/Fontaine-Wallace-160mm.obj" download="Fontaine-Wallace-160mm.obj">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+      Download OBJ <small>3.2 MB</small>
+    </a>
+  </aside>
+  <aside class="glass pop" hidden id="details" aria-label="Viewer guide">
+    <button class="round" id="dismiss" aria-label="Close guide"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    <h2>Fontaine Wallace</h2>
+    <p><strong lang="fr"><span class="eau">Eau</span>bjets parisiens insolites</strong> plays on the French words <i lang="fr">eau</i> (water) and <i lang="fr">objets</i> (objects). Here, a 3D scan of a Paris fountain doubles as a moka pot.</p>
+    <a class="reference" href="https://fr.wikipedia.org/wiki/Liste_des_fontaines_Wallace_de_Paris" target="_blank" rel="noopener noreferrer" hreflang="fr">
+      <span>List of Wallace fountains in Paris<small>Wikipedia · in French</small></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg>
+    </a>
+    <!-- Fountain history can be added here alongside the series note. -->
+    <p>Choose a color and a scene. Turn on Heat and open the lid to watch the coffee brew. Water runs independently.</p>
+    <dl id="instructions">
+      <dt>Print</dt><dd>160 mm tall, lid closed. Import in millimetres and check canopy supports.</dd>
+      <dt>Rotate</dt><dd>Drag or use the arrow keys</dd>
+      <dt>Zoom</dt><dd>Scroll, pinch or press + / −</dd>
+      <dt>Pan</dt><dd>Shift-drag or slide two fingers</dd>
+      <dt>Reset view</dt><dd>Double-click or press R</dd>
+    </dl>
+  </aside>
+  <div id="appearance" class="glass" role="group" aria-label="Appearance">
+    <button id="color" aria-controls="colors" aria-expanded="false" title="Fountain color" aria-label="Color">
+      <svg class="palette" aria-hidden="true" viewBox="0 0 28 28"><path d="M14 2.5A11.55 11.55 0 0 0 2.5 14C2.5 20.25 7.6 25.5 14 25.5c2.6 0 3.3-2.37 2.15-4.1-1.47-2.18.25-4.43 2.47-4.43h2.16c3.05 0 4.8-1.8 4.8-4.49 0-5.67-5.4-9.98-11.58-9.98Z"/><g stroke="none"><circle cx="7.5" cy="15.6" r="2" fill="#148abb"/><circle cx="10.1" cy="9.3" r="2" fill="#1e9675"/><circle cx="16.5" cy="7.7" r="2" fill="#f3a528"/><circle cx="21" cy="12.1" r="2" fill="#dc3841"/></g></svg>
+      Color
+    </button>
+    <span class="division"></span>
+    <button id="scene" aria-controls="scenes" aria-expanded="false" title="Background scene" aria-label="Scene">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2.8" y="4.3" width="22.4" height="19.4" rx="4"/><circle cx="10" cy="10.45" r="2.1" stroke="none" fill="#e69f30"/><path d="M3.3 20.5 9.2 15c.8-.8 1.85-.8 2.7.04l2 2M10.8 20.4l7.2-8c.72-.8 1.8-.86 2.53.01l4.67 5.2"/></svg>
+      Scene
+    </button>
+  </div>
+  <section class="chooser glass" id="colors" aria-label="Fountain color" hidden>
+    <div class="choiceTitle"><span>Color</span><strong aria-live="polite" id="colorName">Original</strong></div>
+    <div class="choices" role="group" aria-label="Paint finishes">
+      <button data-color="0" aria-label="Original" title="Original" aria-pressed="true"><span class="swatch enamel" aria-hidden="true"></span><span class="choiceLabel">Original</span></button>
+      <button data-color="1" aria-label="Blue" title="Blue" aria-pressed="false"><span class="swatch enamel" aria-hidden="true"></span><span class="choiceLabel">Blue</span></button>
+      <button data-color="2" aria-label="Red" title="Red" aria-pressed="false"><span class="swatch enamel" aria-hidden="true"></span><span class="choiceLabel">Red</span></button>
+      <button data-color="3" aria-label="Yellow" title="Yellow" aria-pressed="false"><span class="swatch enamel" aria-hidden="true"></span><span class="choiceLabel">Yellow</span></button>
+      <button data-color="4" aria-label="Rainbow" title="Rainbow" aria-pressed="false"><span class="swatch enamel" aria-hidden="true"></span><span class="choiceLabel">Rainbow</span></button>
+      <button data-color="5" aria-label="France" title="France" aria-pressed="false"><span class="swatch enamel" aria-hidden="true"></span><span class="choiceLabel">France</span></button>
+      <button data-color="6" aria-label="Gold" title="Gold" aria-pressed="false"><span class="swatch enamel" aria-hidden="true"></span><span class="choiceLabel">Gold</span></button>
+    </div>
+    <button class="round dismiss" aria-label="Close colors"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  </section>
+  <section class="chooser glass" id="scenes" aria-label="Choose a background" hidden>
+    <div class="choices" role="group" aria-label="Backgrounds">
+      <button data-bg="seine" aria-label="Seine" aria-pressed="true"><span class="tile" aria-hidden="true"></span>Seine</button>
+      <button data-bg="night" aria-label="Night" aria-pressed="false"><span class="tile" aria-hidden="true"></span>Night</button>
+      <button data-bg="garden" aria-label="Garden" aria-pressed="false"><span class="tile" aria-hidden="true"></span>Garden</button>
+      <button data-bg="studio" aria-label="Studio" aria-pressed="false"><span class="tile" aria-hidden="true"></span>Studio</button>
+    </div>
+    <button class="round dismiss" aria-label="Close scenes"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  </section>
+  <div id="tools" role="group" aria-label="Camera">
+    <div class="zoom glass">
+      <button id="plus" class="round" title="Zoom in" aria-label="Zoom in">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
+      </button>
+      <input id="zoom" type="range" min="0" max="1000" step="1" value="260" aria-label="Zoom" aria-orientation="vertical">
+      <button id="minus" class="round" title="Zoom out" aria-label="Zoom out">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
+      </button>
+    </div>
+    <button id="reset" class="glass round" title="Reset view" aria-label="Reset view">
+      <svg viewBox="0 0 24 24"><path d="M3.3 10a8.6 8.6 0 1 1 1.8 7.6M3.3 4.5V10h5.5"/></svg>
+    </button>
+  </div>
+  <footer>
+    <div class="dock glass" role="group" aria-label="Fountain controls">
+      <button id="water" role="switch" aria-checked="true" aria-label="Water">
+        <svg class="drop" viewBox="0 0 24 24"><path d="M19.2 14.35a7.2 7.2 0 1 1-14.4 0C4.8 10.1 9.18 5.84 12 1.9c2.82 3.94 7.2 8.2 7.2 12.45Z"/><path class="shine" d="M8.25 14.2a3.86 3.86 0 0 0 2.85 3.93"/></svg>
+        Water<span class="switch" aria-hidden="true"></span>
+      </button>
+      <span class="divider"></span>
+      <button id="heat" aria-pressed="false" aria-label="Heat" title="Heat the base">
+        <svg class="flame" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.1 2.1c1.2 4.3-3.1 6-2.5 10.1-1.6-.7-2.7-2.5-2.6-4.1-1.7 1.8-3 4.4-3 6.6a8 8 0 0 0 16-.3c0-3.3-2.4-7.9-7.9-12.3Z"/><path d="M9.3 21.3c-.9-2.5.4-4.4 2.8-6.5 0 1.6 3.4 3.4 2.3 6.6"/></svg>
+        Heat
+      </button>
+      <span class="divider"></span>
+      <button id="lid" aria-label="Open lid">
+        <svg class="cloche" viewBox="0 0 28 28"><path d="M2.5 22.5h23M6 25h16"/><g><path d="M3.4 18.5H24.6M5 18.5a9 9 0 0 1 18 0M14 9.5V7m-1.5-.3h3"/></g></svg>
+        <span>Open lid</span>
+      </button>
+    </div>
+    <p class="hint">
+      <svg class="mouse" viewBox="0 0 18 22"><rect x="3" y="1.5" width="12" height="19" rx="6"/><path d="M9 6v3"/></svg>
+      Drag to rotate<span class="bullet"></span><span id="zoomHint">Scroll to zoom</span>
+    </p>
+    <p id="brewHint" role="status" aria-live="polite"></p>
+  </footer>
+  <div id="status" role="status" aria-live="polite">Loading the fountain…</div>
+</main>
+</body>
+</html>
